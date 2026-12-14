@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir Butik - Batik Nusantara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. NAVIGATION BAR (Sama persis dengan index.html) -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-ornament">❖</span> Batik Nusantara
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Beranda</a></li>
+        <li><a href="index.html#products">Koleksi</a></li>
+        <li><a href="index.html#perawatan">Perawatan</a></li>
+        <li><a href="kasir.html" class="nav-kasir">Kasir (<span id="nav-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. BAGIAN PEMBUKA -->
+    <section class="intro">
+      <h1>Kasir Butik &amp; Pembayaran</h1>
+      <p>Kelola pesanan kain maupun busana batik dan cetak bukti transaksi pelanggan.</p>
+    </section>
+
+    <!-- 3. WORKSPACE KASIR -->
+    <section class="kasir-wrapper">
+
+      <!-- KOLOM KIRI: KARTU PESANAN & TAMBAH KOLEKSI CEPAT -->
+      <div class="kasir-left">
+        <div class="section-bar">
+          <h2>Koleksi Dipilih</h2>
+          <div class="section-actions">
+            <a href="index.html#products" class="btn-outline">+ Kembali ke Galeri</a>
+            <button type="button" id="btn-kosongkan" class="btn-outline-danger">Reset</button>
+          </div>
+        </div>
+
+        <!-- Daftar Kartu Produk yang Dibeli -->
+        <div id="daftar-keranjang" class="kasir-cards-grid"></div>
+
+        <!-- Tambah Produk Lain Langsung di Kasir -->
+        <div class="quick-add-section">
+          <h3>Tambah Koleksi Batik Lainnya</h3>
+          <div class="quick-add-grid" id="quick-add-list"></div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: PANEL RINGKASAN & PEMBAYARAN -->
+      <aside class="card kasir-panel">
+        <div class="panel-header">
+          <h2>Detail Pembayaran</h2>
+          <span class="badge-order" id="no-transaksi">#BTK-001</span>
+        </div>
+
+        <div class="panel-body">
+          <div class="form-group">
+            <label for="nama-pelanggan">Nama Pelanggan</label>
+            <input type="text" id="nama-pelanggan" placeholder="Contoh: Ibu Ratna / Bpk. Hendra">
+          </div>
+
+          <div class="form-group">
+            <label for="catatan-pesanan">Catatan Ukuran / Kemasan Kotak</label>
+            <input type="text" id="catatan-pesanan" placeholder="Contoh: Kemeja XL, Bungkus Box Kado">
+          </div>
+
+          <div class="form-group">
+            <label for="metode-bayar">Metode Pembayaran</label>
+            <select id="metode-bayar">
+              <option value="Tunai">Tunai (Cash)</option>
+              <option value="QRIS">QRIS</option>
+              <option value="Transfer / Debit">Kartu Debit / Transfer</option>
+            </select>
+          </div>
+
+          <!-- Rincian Harga -->
+          <div class="bill-box">
+            <div class="bill-row">
+              <span>Subtotal Koleksi</span>
+              <span id="subtotal-text">Rp 0</span>
+            </div>
+            <div class="bill-row">
+              <span>PPN (11%)</span>
+              <span id="pajak-text">Rp 0</span>
+            </div>
+            <div class="bill-row bill-total">
+              <span>Total Tagihan</span>
+              <span id="total-text">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- Area Input Uang Tunai -->
+          <div id="area-tunai" class="cash-section">
+            <div class="form-group">
+              <label for="uang-bayar">Uang Diterima (Rp)</label>
+              <input type="number" id="uang-bayar" placeholder="Masukkan nominal uang..." min="0">
+            </div>
+
+            <div class="pecahan-grid">
+              <button type="button" class="btn-pecahan" data-nilai="pas">Uang Pas</button>
+              <button type="button" class="btn-pecahan" data-nilai="300000">300.000</button>
+              <button type="button" class="btn-pecahan" data-nilai="500000">500.000</button>
+              <button type="button" class="btn-pecahan" data-nilai="1000000">1.000.000</button>
+            </div>
+
+            <div class="kembalian-box">
+              <span>Kembalian</span>
+              <strong id="kembalian-text">Rp 0</strong>
+            </div>
+          </div>
+
+          <!-- Info QRIS jika dipilih -->
+          <div id="area-nontunai" class="nontunai-box hidden">
+            <p>Pembayaran non-tunai otomatis terisi sesuai total tagihan.</p>
+          </div>
+        </div>
+
+        <div class="card-footer panel-footer">
+          <button type="button" id="btn-proses" class="btn-bayar">Selesaikan Transaksi</button>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-content">
+      <h3>❖ Batik Nusantara</h3>
+      <p>Galeri Wastra &amp; Busana Batik Indonesia — Jl. Keraton No. 18, Surakarta</p>
+      <p class="footer-contact">Layanan Pelanggan: galeri@batiknusantara.id | WhatsApp: 0812-8899-2026</p>
+    </div>
+  </footer>
+
+  <!-- MODAL STRUK TRANSAKSI -->
+  <div id="modal-struk" class="modal-overlay hidden">
+    <div class="struk-card">
+      <div class="struk-top">
+        <h3>❖ BATIK NUSANTARA</h3>
+        <p>Galeri Wastra &amp; Busana Indonesia</p>
+        <p class="struk-meta" id="struk-waktu"></p>
+        <p class="struk-meta" id="struk-pelanggan"></p>
+        <p class="struk-meta" id="struk-catatan"></p>
+      </div>
+
+      <div class="struk-divider"></div>
+      <div id="struk-item-list"></div>
+      <div class="struk-divider"></div>
+
+      <div class="struk-summary">
+        <div class="struk-row"><span>Subtotal</span><span id="struk-subtotal"></span></div>
+        <div class="struk-row"><span>PPN (11%)</span><span id="struk-pajak"></span></div>
+        <div class="struk-row struk-grand"><span>TOTAL</span><span id="struk-total"></span></div>
+        <div class="struk-row"><span>Metode</span><span id="struk-metode"></span></div>
+        <div class="struk-row"><span>Tunai / Bayar</span><span id="struk-bayar"></span></div>
+        <div class="struk-row"><span>Kembalian</span><span id="struk-kembalian"></span></div>
+      </div>
+
+      <p class="struk-thanks">Terima kasih telah melestarikan Batik Nusantara!</p>
+
+      <div class="struk-buttons">
+        <button type="button" onclick="window.print()" class="btn-cetak">Cetak Struk</button>
+        <button type="button" id="btn-transaksi-baru" class="btn-baru">Transaksi Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Katalog bawaan agar kasir bisa tambah produk batik langsung tanpa pindah halaman
+    const KATALOG_BATIK = [
+      { nama: "Batik Tulis Parang Rusak", asal: "Asal: Surakarta (Solo)", gambar: "images/parang-rusak.svg", harga: 450000 },
+      { nama: "Batik Megamendung Biru", asal: "Asal: Cirebon", gambar: "images/megamendung.svg", harga: 385000 },
+      { nama: "Batik Cap Kawung Picis", asal: "Asal: Yogyakarta", gambar: "images/kawung-picis.svg", harga: 220000 },
+      { nama: "Batik Cap Sido Mukti", asal: "Asal: Pekalongan", gambar: "images/sido-mukti.svg", harga: 245000 },
+      { nama: "Kemeja Sekar Jagad Lengan Panjang", asal: "Size S–XXL", gambar: "images/kemeja-sekar.svg", harga: 310000 },
+      { nama: "Blus Tunik Truntum Garuda", asal: "Size S–XL", gambar: "images/tunik-truntum.svg", harga: 295000 }
+    ];
+
+    let keranjang = JSON.parse(localStorage.getItem("keranjangBatik")) || [];
+    let totalAkhir = 0;
+
+    // Nomor transaksi acak sederhana
+    document.getElementById("no-transaksi").textContent = "#BTK-" + Math.floor(1000 + Math.random() * 9000);
+
+    const daftarEl = document.getElementById("daftar-keranjang");
+    const quickAddEl = document.getElementById("quick-add-list");
+    const navCountEl = document.getElementById("nav-count");
+    const subtotalEl = document.getElementById("subtotal-text");
+    const pajakEl = document.getElementById("pajak-text");
+    const totalEl = document.getElementById("total-text");
+    const uangBayarInput = document.getElementById("uang-bayar");
+    const kembalianEl = document.getElementById("kembalian-text");
+    const metodeSelect = document.getElementById("metode-bayar");
+    const areaTunai = document.getElementById("area-tunai");
+    const areaNonTunai = document.getElementById("area-nontunai");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    function showToast(pesan) {
+      toast.textContent = pesan;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function simpanDanRender() {
+      localStorage.setItem("keranjangBatik", JSON.stringify(keranjang));
+      renderKasir();
+    }
+
+    function renderQuickAdd() {
+      quickAddEl.innerHTML = "";
+      KATALOG_BATIK.forEach(produk => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-add-chip";
+        btn.innerHTML = `<span>+ ${produk.nama}</span><strong>${formatRupiah(produk.harga)}</strong>`;
+        btn.addEventListener("click", () => {
+          const idx = keranjang.findIndex(item => item.nama === produk.nama);
+          if (idx > -1) {
+            keranjang[idx].qty += 1;
+          } else {
+            keranjang.push({ ...produk, qty: 1 });
+          }
+          simpanDanRender();
+          showToast(produk.nama + " ditambahkan");
+        });
+        quickAddEl.appendChild(btn);
+      });
+    }
+
+    function renderKasir() {
+      daftarEl.innerHTML = "";
+      const totalItem = keranjang.reduce((sum, item) => sum + item.qty, 0);
+      navCountEl.textContent = totalItem;
+
+      if (keranjang.length === 0) {
+        daftarEl.innerHTML = `
+          <div class="card empty-card">
+            <p>Belum ada koleksi batik di keranjang kasir.</p>
+            <p class="empty-sub">Pilih produk melalui tombol cepat di bawah atau kembali ke Galeri Koleksi.</p>
+          </div>
+        `;
+        subtotalEl.textContent = "Rp 0";
+        pajakEl.textContent = "Rp 0";
+        totalEl.textContent = "Rp 0";
+        totalAkhir = 0;
+        hitungKembalian();
+        return;
+      }
+
+      let subtotal = 0;
+
+      keranjang.forEach((item, index) => {
+        const subItem = item.harga * item.qty;
+        subtotal += subItem;
+
+        const card = document.createElement("article");
+        card.className = "card kasir-item-card";
+        card.innerHTML = `
+          <img class="kasir-thumb" src="${item.gambar || 'images/parang-rusak.svg'}" alt="${item.nama}">
+          <div class="kasir-item-detail">
+            <h3>${item.nama}</h3>
+            <p class="item-unit-price">${formatRupiah(item.harga)} / pcs</p>
+            <div class="qty-stepper">
+              <button type="button" onclick="ubahQty(${index}, -1)" aria-label="Kurangi">−</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="ubahQty(${index}, 1)" aria-label="Tambah">+</button>
+            </div>
+          </div>
+          <div class="kasir-item-right">
+            <button type="button" class="btn-hapus-item" onclick="hapusItem(${index})" title="Hapus item">✕</button>
+            <span class="price">${formatRupiah(subItem)}</span>
+          </div>
+        `;
+        daftarEl.appendChild(card);
+      });
+
+      const pajak = Math.round(subtotal * 0.11);
+      totalAkhir = subtotal + pajak;
+
+      subtotalEl.textContent = formatRupiah(subtotal);
+      pajakEl.textContent = formatRupiah(pajak);
+      totalEl.textContent = formatRupiah(totalAkhir);
+
+      if (metodeSelect.value !== "Tunai") {
+        uangBayarInput.value = totalAkhir;
+      }
+      hitungKembalian();
+    }
+
+    function ubahQty(index, delta) {
+      keranjang[index].qty += delta;
+      if (keranjang[index].qty <= 0) {
+        keranjang.splice(index, 1);
+      }
+      simpanDanRender();
+    }
+
+    function hapusItem(index) {
+      keranjang.splice(index, 1);
+      simpanDanRender();
+    }
+
+    function hitungKembalian() {
+      const bayar = parseInt(uangBayarInput.value, 10) || 0;
+      const selisih = bayar - totalAkhir;
+
+      if (totalAkhir === 0) {
+        kembalianEl.textContent = "Rp 0";
+        kembalianEl.className = "";
+        return;
+      }
+
+      if (selisih >= 0) {
+        kembalianEl.textContent = formatRupiah(selisih);
+        kembalianEl.className = "text-sukses";
+      } else {
+        kembalianEl.textContent = "Kurang " + formatRupiah(Math.abs(selisih));
+        kembalianEl.className = "text-kurang";
+      }
+    }
+
+    uangBayarInput.addEventListener("input", hitungKembalian);
+
+    document.querySelectorAll(".btn-pecahan").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nilai = btn.getAttribute("data-nilai");
+        uangBayarInput.value = nilai === "pas" ? totalAkhir : nilai;
+        hitungKembalian();
+      });
+    });
+
+    metodeSelect.addEventListener("change", () => {
+      if (metodeSelect.value === "Tunai") {
+        areaTunai.classList.remove("hidden");
+        areaNonTunai.classList.add("hidden");
+        uangBayarInput.value = "";
+      } else {
+        areaTunai.classList.add("hidden");
+        areaNonTunai.classList.remove("hidden");
+        uangBayarInput.value = totalAkhir;
+      }
+      hitungKembalian();
+    });
+
+    document.getElementById("btn-kosongkan").addEventListener("click", () => {
+      keranjang = [];
+      simpanDanRender();
+      showToast("Daftar pesanan dikosongkan");
+    });
+
+    document.getElementById("btn-proses").addEventListener("click", () => {
+      if (keranjang.length === 0) {
+        showToast("Pilih minimal 1 koleksi batik terlebih dahulu");
+        return;
+      }
+
+      const bayar = parseInt(uangBayarInput.value, 10) || 0;
+      if (bayar < totalAkhir) {
+        showToast("Nominal uang pembayaran masih kurang");
+        uangBayarInput.focus();
+        return;
+      }
+
+      const pelanggan = document.getElementById("nama-pelanggan").value.trim() || "Pelanggan Umum";
+      const catatan = document.getElementById("catatan-pesanan").value.trim();
+      const metode = metodeSelect.value;
+      const kembali = bayar - totalAkhir;
+
+      document.getElementById("struk-waktu").textContent = new Date().toLocaleString("id-ID");
+      document.getElementById("struk-pelanggan").textContent = "Pelanggan: " + pelanggan;
+      document.getElementById("struk-catatan").textContent = catatan ? "Catatan: " + catatan : "";
+
+      const strukList = document.getElementById("struk-item-list");
+      strukList.innerHTML = "";
+      let subtotal = 0;
+
+      keranjang.forEach(item => {
+        const sub = item.harga * item.qty;
+        subtotal += sub;
+        strukList.innerHTML += `
+          <div class="struk-row">
+            <span>${item.nama} (${item.qty}x)</span>
+            <span>${formatRupiah(sub)}</span>
+          </div>
+        `;
+      });
+
+      document.getElementById("struk-subtotal").textContent = formatRupiah(subtotal);
+      document.getElementById("struk-pajak").textContent = formatRupiah(totalAkhir - subtotal);
+      document.getElementById("struk-total").textContent = formatRupiah(totalAkhir);
+      document.getElementById("struk-metode").textContent = metode;
+      document.getElementById("struk-bayar").textContent = formatRupiah(bayar);
+      document.getElementById("struk-kembalian").textContent = formatRupiah(kembali);
+
+      document.getElementById("modal-struk").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-transaksi-baru").addEventListener("click", () => {
+      localStorage.removeItem("keranjangBatik");
+      window.location.href = "index.html";
+    });
+
+    renderQuickAdd();
+    renderKasir();
+  </script>
+
+</body>
+</html>

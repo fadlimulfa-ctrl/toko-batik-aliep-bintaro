@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batik Nusantara - Galeri Wastra & Busana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-ornament">❖</span> Batik Nusantara
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#products">Koleksi</a></li>
+        <li><a href="#perawatan">Perawatan</a></li>
+        <li><a href="kasir.html" class="nav-kasir">Kasir (<span id="cart-count">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO BANNER KHAS BUTIK BATIK -->
+    <section id="home" class="hero-batik">
+      <div class="hero-content">
+        <span class="hero-badge">Warisan Budaya Takbenda UNESCO</span>
+        <h1>Keanggunan Wastra Batik Asli Nusantara</h1>
+        <p>Koleksi kain batik tulis, batik cap, dan busana siap pakai hasil karya pengrajin terbaik dari Solo, Pekalongan, Yogyakarta, hingga Cirebon.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn-emas">Jelajahi Koleksi</a>
+          <a href="#perawatan" class="btn-outline-light">Panduan Perawatan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KEUNGGULAN TOKO -->
+    <section class="trust-bar">
+      <div class="trust-item">
+        <strong>✦ Katun Primisima & Sutra</strong>
+        <span>Serat kain halus, sejuk, dan nyaman dikenakan seharian.</span>
+      </div>
+      <div class="trust-item">
+        <strong>✦ Pewarnaan Alami & Sogan</strong>
+        <span>Warna tajam berkarakter dan tidak mudah pudar.</span>
+      </div>
+      <div class="trust-item">
+        <strong>✦ Langsung dari Pengrajin</strong>
+        <span>Mendukung kelestarian perajin batik daerah Indonesia.</span>
+      </div>
+    </section>
+
+    <!-- 4. FILTER KATEGORI KOLEKSI -->
+    <section id="products" class="catalog-header">
+      <h2>Galeri Koleksi Batik</h2>
+      <p>Pilih motif dan jenis batik sesuai kebutuhan acara resmi maupun kasual Anda.</p>
+
+      <div class="filter-bar" role="group" aria-label="Filter Kategori Batik">
+        <button type="button" class="filter-btn active" data-filter="semua">Semua Koleksi</button>
+        <button type="button" class="filter-btn" data-filter="Batik Tulis">Batik Tulis</button>
+        <button type="button" class="filter-btn" data-filter="Batik Cap">Batik Cap</button>
+        <button type="button" class="filter-btn" data-filter="Busana">Kemeja &amp; Kebaya</button>
+      </div>
+    </section>
+
+    <!-- 5. PRODUK UTAMA (CSS Grid) -->
+    <section class="product-grid" id="product-list">
+
+      <article class="card" data-kategori="Batik Tulis">
+        <div class="card-media">
+          <span class="badge-teknik">Batik Tulis</span>
+          <img class="card-image" src="images/parang-rusak.svg" alt="Kain Batik Tulis Parang Rusak Solo">
+        </div>
+        <div class="card-body">
+          <span class="asal-daerah">Asal: Surakarta (Solo) • Kain 2,5m</span>
+          <h2>Batik Tulis Parang Rusak</h2>
+          <p>Motif klasik keraton yang melambangkan keteguhan dan semangat pantang menyerah dengan pewarnaan sogan tradisional.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price" data-harga="450000">Rp 450.000</span>
+          <button type="button">Beli</button>
+        </div>
+      </article>
+
+      <article class="card" data-kategori="Batik Tulis">
+        <div class="card-media">
+          <span class="badge-teknik">Batik Tulis</span>
+          <img class="card-image" src="images/megamendung.svg" alt="Kain Batik Megamendung Cirebon">
+        </div>
+        <div class="card-body">
+          <span class="asal-daerah">Asal: Cirebon • Katun Primisima</span>
+          <h2>Batik Megamendung Biru</h2>
+          <p>Gradasi tujuh lapisan warna biru awan khas pesisir Cirebon yang melambangkan keteduhan hati dan kesabaran.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price" data-harga="385000">Rp 385.000</span>
+          <button type="button">Beli</button>
+        </div>
+      </article>
+
+      <article class="card" data-kategori="Batik Cap">
+        <div class="card-media">
+          <span class="badge-teknik">Batik Cap</span>
+          <img class="card-image" src="images/kawung-picis.svg" alt="Kain Batik Cap Kawung Picis Yogyakarta">
+        </div>
+        <div class="card-body">
+          <span class="asal-daerah">Asal: Yogyakarta • Kain 2,2m</span>
+          <h2>Batik Cap Kawung Picis</h2>
+          <p>Pola geometris buah aren yang rapi dan simetris, cocok dijahit menjadi kemeja formal maupun busana kerja.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price" data-harga="220000">Rp 220.000</span>
+          <button type="button">Beli</button>
+        </div>
+      </article>
+
+      <article class="card" data-kategori="Batik Cap">
+        <div class="card-media">
+          <span class="badge-teknik">Batik Cap</span>
+          <img class="card-image" src="images/sido-mukti.svg" alt="Kain Batik Sido Mukti">
+        </div>
+        <div class="card-body">
+          <span class="asal-daerah">Asal: Pekalongan • Kain 2,4m</span>
+          <h2>Batik Cap Sido Mukti</h2>
+          <p>Motif doa kemakmuran dan kebahagiaan dengan sentuhan ornamen kupu-kupu serta bunga latar cokelat sogan.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price" data-harga="245000">Rp 245.000</span>
+          <button type="button">Beli</button>
+        </div>
+      </article>
+
+      <article class="card" data-kategori="Busana">
+        <div class="card-media">
+          <span class="badge-teknik">Busana Pria</span>
+          <img class="card-image" src="images/kemeja-sekar.svg" alt="Kemeja Batik Sekar Jagad Lengan Panjang">
+        </div>
+        <div class="card-body">
+          <span class="asal-daerah">Lapis Furing Halus • Size S–XXL</span>
+          <h2>Kemeja Sekar Jagad Lengan Panjang</h2>
+          <p>Potongan reguler modern dengan jahitan motif menyambung (sanggit) dan lapisan furing katun yang menyerap keringat.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price" data-harga="310000">Rp 310.000</span>
+          <button type="button">Beli</button>
+        </div>
+      </article>
+
+      <article class="card" data-kategori="Busana">
+        <div class="card-media">
+          <span class="badge-teknik">Busana Wanita</span>
+          <img class="card-image" src="images/tunik-truntum.svg" alt="Blus Tunik Batik Truntum Garuda">
+        </div>
+        <div class="card-body">
+          <span class="asal-daerah">Katun Dobby • Size S–XL</span>
+          <h2>Blus Tunik Truntum Garuda</h2>
+          <p>Siluet anggun dengan taburan motif bunga tanjung kecil yang serasi dipadukan dengan rok lilit maupun celana bahan.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price" data-harga="295000">Rp 295.000</span>
+          <button type="button">Beli</button>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- 6. PANDUAN PERAWATAN KAIN BATIK -->
+    <section id="perawatan" class="care-section">
+      <div class="care-box">
+        <h2>Panduan Merawat Kain Batik</h2>
+        <p class="care-subtitle">Agar warna alami sogan dan serat kain tetap awet bertahun-tahun:</p>
+        <div class="care-grid">
+          <div class="care-step">
+            <span class="step-num">01</span>
+            <h3>Gunakan Sabun Lerak</h3>
+            <p>Hindari deterjen biasa; cuci lembut menggunakan ekstrak buah lerak atau sampo bayi dengan air dingin.</p>
+          </div>
+          <div class="care-step">
+            <span class="step-num">02</span>
+            <h3>Jemur di Tempat Teduh</h3>
+            <p>Jangan peras terlalu keras dan keringkan di tempat berangin tanpa paparan sinar matahari langsung.</p>
+          </div>
+          <div class="care-step">
+            <span class="step-num">03</span>
+            <h3>Setrika Suhu Sedang</h3>
+            <p>Lapisi permukaan batik dengan kain tipis saat menyetrika, lalu simpan dengan cara digantung atau digulung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-content">
+      <h3>❖ Batik Nusantara</h3>
+      <p>Galeri Wastra &amp; Busana Batik Indonesia — Jl. Keraton No. 18, Surakarta</p>
+      <p class="footer-contact">Layanan Pelanggan: galeri@batiknusantara.id | WhatsApp: 0812-8899-2026</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const cartCountEl = document.getElementById("cart-count");
+
+    function ambilKeranjang() {
+      return JSON.parse(localStorage.getItem("keranjangBatik")) || [];
+    }
+
+    function updateBadge() {
+      const keranjang = ambilKeranjang();
+      const totalItem = keranjang.reduce((sum, item) => sum + item.qty, 0);
+      cartCountEl.textContent = totalItem;
+    }
+
+    updateBadge();
+
+    // Filter kategori batik
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const productCards = document.querySelectorAll(".product-grid .card");
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const kategoriDipilih = btn.getAttribute("data-filter");
+        productCards.forEach(card => {
+          const kategoriKartu = card.getAttribute("data-kategori");
+          if (kategoriDipilih === "semua" || kategoriKartu === kategoriDipilih) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // Tambah produk ke kasir
+    document.querySelectorAll(".card-footer button").forEach(function (tombol) {
+      tombol.addEventListener("click", function () {
+        const kartu = tombol.closest(".card");
+        const nama = kartu.querySelector("h2").textContent;
+        const deskripsi = kartu.querySelector(".card-body p").textContent;
+        const asal = kartu.querySelector(".asal-daerah").textContent;
+        const gambar = kartu.querySelector(".card-image").getAttribute("src");
+        const harga = parseInt(kartu.querySelector(".price").getAttribute("data-harga"), 10);
+
+        let keranjang = ambilKeranjang();
+        const indexAda = keranjang.findIndex(item => item.nama === nama);
+
+        if (indexAda > -1) {
+          keranjang[indexAda].qty += 1;
+        } else {
+          keranjang.push({
+            nama: nama,
+            deskripsi: deskripsi,
+            asal: asal,
+            gambar: gambar,
+            harga: harga,
+            qty: 1
+          });
+        }
+
+        localStorage.setItem("keranjangBatik", JSON.stringify(keranjang));
+        window.location.href = "kasir.html";
+      });
+    });
+  </script>
+
+</body>
+</html>
